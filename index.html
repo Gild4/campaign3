@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Abdullahi 2027 - South C MCA Campaign Survey</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdn.fontsource.org/fontsource-inter@4.5.0/index.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #bbf7d0 100%);
+            min-height: 100vh;
+        }
+        .gradient-header {
+            background: linear-gradient(135deg, #166534 0%, #15803d 50%, #16a34a 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+        .option-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid #e5e7eb;
+        }
+        .option-card:hover {
+            border-color: #16a34a;
+            background-color: #f0fdf4;
+            transform: translateY(-2px);
+        }
+        .option-card.selected {
+            border-color: #16a34a;
+            background-color: #dcfce7;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
+        }
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .checkbox-custom:checked {
+            background-color: #16a34a;
+            border-color: #16a34a;
+        }
+        input[type="text"], input[type="tel"], input[type="email"], select, textarea {
+            transition: all 0.3s ease;
+        }
+        input[type="text"]:focus, input[type="tel"]:focus, input[type="email"]:focus, select:focus, textarea:focus {
+            border-color: #16a34a;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(22, 163, 74, 0.3);
+        }
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        .swahili-text {
+            font-style: italic;
+            color: #166534;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-3xl mx-auto">
+        <!-- Header -->
+        <div class="gradient-header rounded-t-2xl p-6 md:p-8 text-white text-center">
+            <div class="flex justify-center mb-4">
+                <div class="bg-white rounded-full p-3">
+                    <svg class="w-12 h-12 text-green-700" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                </div>
+            </div>
+            <h1 class="text-2xl md:text-3xl font-bold mb-2">MOHAMED ABDULLAHI 2027</h1>
+            <p class="text-lg md:text-xl font-semibold text-green-100">MCA SOUTH C - DANGOTE</p>
+            <p class="text-sm md:text-base mt-2 text-green-200">KIJANA WA MTAA | KURA YAKO SAUTI YAKO</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="bg-white px-6 py-4">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-sm font-semibold text-gray-600">Progress</span>
+                <span class="text-sm font-bold text-green-700" id="progress-text">0%</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3">
+                <div class="progress-bar bg-green-600 h-3 rounded-full" id="progress-bar" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Survey Form -->
+        <form id="campaign-survey" class="bg-white rounded-b-2xl card-shadow p-6 md:p-8">
+            
+            <!-- Section 1: Voter Registration -->
+            <div class="survey-section fade-in mb-8" data-section="1">
+                <div class="flex items-center mb-4">
+                    <div class="bg-green-100 text-green-700 rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3">1</div>
+                    <h2 class="text-xl font-bold text-gray-800">Voter Registration Status</h2>
+                </div>
+                <p class="text-gray-600 mb-4 swahili-text">Je, umejisajili kupiga kura?</p>
+                
+                <div class="space-y-3">
+                    <div class="option-card rounded-lg p-4" data-value="registered" onclick="selectOption(this, 'registration-status')">
+                        <div class="flex items-center">
+                            <div class="w-5 h-5 rounded-full border-2 border-gray-300 mr-3 flex items-center justify-center">
+                                <div class="w-3 h-3 rounded-full bg-green-600 hidden check-indicator"></div>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-800">Yes, I'm registered</p>
+                                <p class="text-sm text-gray-500">Nimejisajili tayari</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="option-card rounded-lg p-4" data-value="not-registered" onclick="selectOption(this, 'registration-status')">
+                        <div class="flex items-center">
+                            <div class="w-5 h-5 rounded-full border-2 border-gray-300 mr-3 flex items-center justify-center">
+                                <div class="w-3 h-3 rounded-full bg-green-600 hidden check-indicator"></div>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-800">Not yet registered</p>
+                                <p class="text-sm text-gray-500">Sijajisajili bado</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="option-card rounded-lg p-4" data-value="unsure" onclick="selectOption(this, 'registration-status')">
+                        <div class="flex items-center">
+                            <div class="w-5 h-5 rounded-full border-2 border-gray-300 mr-3 flex items-center justify-center">
+                                <div class="w-3 h-3 rounded-full bg-green-600 hidden check-indicator"></div>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-800">Not sure</p>
+                                <p class="text-sm text-gray-500">Sijui</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Demographics -->
+            <div class="survey-section fade-in mb-8" data-section="2">
+                <div class="flex items-center mb-4">
+                    <div class="bg-green-100 text-green-700 rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3">2</div>
+                    <h2 class="text-xl font-bold text-gray-800">Your Information</h2>
+                </div>
+                <p class="text-gray-600 mb-4 swahili-text">Taarifa yako binafsi</p>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Age Group / Umri</label>
+                        <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none" id="age-group" onchange="updateProgress()">
+                            <option value="">Select your age group</option>
+                            <option value="18-24">18-24 years (Youth/Kijana)</option>
+                            <option value="25-34">25-34 years</option>
+                            <option value="35-44">35-44 years</option>
+                            <option value="45-54">45-54 years</option>
+                            <option value="55+">55+ years</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Gender / Jinsia</label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="option-card rounded-lg p-3 text-center" data-value="male" onclick="selectOption(this, 'gender')">
+                                <p class="font-semibold text-gray-800">Male</p>
+                                <p class="text-xs text-gray-500">Mwanaume</p>
+                            </div>
+                            <div class="option-card rounded-lg p-3 text-center" data-value="female" onclick="selectOption(this, 'gender')">
+                                <p class="font-semibold text-gray-800">Female</p>
+                                <p class="text-xs text-gray-500">Mwanamke</p>
+                            </div>
+                            <div class="option-card rounded-lg p-3 text-center" data-value="prefer-not" onclick="selectOption(this, 'gender')">
+                                <p class="font-semibold text-gray-800">Prefer not</p>
+                                <p class="text-xs text-gray-500">Sitaki kusema</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Area in South C / Eneo</label>
+                        <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none" id="area" onchange="updateProgress()">
+                            <option value="">Select your area</option>
+                            <option value="dangote">Dangote</option>
+                            <option value="south-c-estate">South C Estate</option>
+                            <option value="mukuru">Mukuru Area</option>
+                            <option value="other-south-c">Other South C Area</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Key Issues -->
+            <div class="survey-section fade-in mb-8" data-section="3">
+                <div class="flex items-center mb-4">
+                    <div class="bg-green-100 text-green-700 rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3">3</div>
+                    <h2 class="text-xl font-bold text-gray-800">Priority Issues</h2>
+                </div>
+                <p class="text-gray-600 mb-4 swahili-text">Masuala muhimu zaidi kwako</p>
+                
+                <p class="text-sm text-gray-600 mb-3">Select up to 3 issues that matter most to you (Chagua hadi masuala 3):</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="option-card rounded-lg p-4" data-value="youth-employment" onclick="toggleMultiSelect(this)">
+                        <div class="flex items-center">
+                            <div class="w-5 h-5 rounded border-2 border-gray-300 mr-3 flex items-center justify-center">
+                                <svg class="w-3 h-3 text-white hidden check-icon" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-800">Youth Employment</p>
+                                <p class="text-xs text-gray-500">Ajira kwa vijana</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="option-card rounded-lg p-4" data-value="infrastructure" onclick="toggleMultiSelect(this)">
+                        <div class="flex items-center">
+                            <div class="w-5 h-5 rounded border-2 border-gray-300 mr-3 flex items-center justify-center">
+                                <svg class="w-3 h-3 text-white hidden check-icon" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-800">Roads & Infrastructure</p>
+                                <p class="text-xs text-gray-500">Barabara na miundombinu</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="option-card rounded-lg p-4" data-value="security" onclick="toggleMultiSelect(this)">
+                        <div class="flex items-center">
+                            <div class="w-5 h-5 rounded border-2 border-gray-300 mr-3 flex items-center justify-center">
+                                <svg class="w-3 h-3 text-white hidden check-icon" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-800">Security & Safety</p>
+                                <p class="text-xs text-gray-500">Usalama</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="option-card rounded-lg p-4" data-value="healthcare" onclick="toggleMultiSelect(this)">
+                        <div class="flex items-center">
+                            <div class="w-5 h-5 rounded border-2 border-gray-300 mr-3 flex items-center justify-center">
+                                <svg class="w-3 h-3 text-white hidden check-icon" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-800">Healthcare Services</p>
+                                <p class="text-xs text-gray-500">Huduma za afya</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="option-card rounded-lg p-4" data-value="education" onclick="toggleMultiSelect(this)">
+                        <div class="flex items-center">
+                            <div class="w-5 h-5 rounded border-2 border-gray-300 mr-3 flex items-center justify-center">
+                                <svg class="w-3 h-3 text-white hidden check-icon" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-800">Education & Schools</p>
+                                <p class="text-xs text-gray-500">Elimu na shule</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="option-card rounded-lg p-4" data-value="waste-management" onclick="toggleMultiSelect(this)">
+                        <div class="flex items-center">
+                            <div class="w-5 h-5 rounded border-2 border-gray-300 mr-3 flex items-center justify-center">
+                                <svg class="w-3 h-3 text-white hidden check-icon" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-800">Waste Management</p>
+                                <p class="text-xs text-gray-500">Usafi wa mazingira</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Candidate Support -->
+            <div class="survey-section fade-in mb-8" data-section="4">
+                <div class="flex items-center mb-4">
+                    <div class="bg-green-100 text-green-700 rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3">4</div>
+                    <h2 class="text-xl font-bold text-gray-800">Support for Mohamed Abdullahi</h2>
+                </div>
+                <p class="text-gray-600 mb-4 swahili-text">Je, unamuunga mkono Mohamed Abdullahi?</p>
+                
+                <div class="space-y-3">
+                    <div class="option-card rounded-lg p-4" data-value="strong-support" onclick="selectOption(this, 'support-level')">
+                        <div class="flex items-center">
+                            <div class="w-5 h-5 rounded-full border-2 border-gray-300 mr-3 flex items-center justify-center">
+                                <div class="w-3 h-3 rounded-full bg-green-600 hidden check-indicator"></div>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-800">Definitely supporting</p>
+                                <p class="text-sm text-gray-500">Ninaunga mkono kabisa</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="option-card rounded-lg p-4" data-value="leaning" onclick="selectOption(this, 'support-level')">
+                        <div class="flex items-center">
+                            <div class="w-5 h-5 rounded-full border-2 border-gray-300 mr-3 flex items-center justify-center">
+                                <div class="w-3 h-3 rounded-full bg-green-600 hidden check-indicator"></div>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-800">Leaning towards supporting</p>
+                                <p class="text-sm text-gray-500">Ninaelekea kumuunga mkono</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="option-card rounded-lg p-4" data-value="undecided" onclick="selectOption(this, 'support-level')">
+                        <div class="flex items-center">
+                            <div class="w-5 h-5 rounded-full border-2 border-gray-300 mr-3 flex items-center justify-center">
+                                <div class="w-3 h-3 rounded-full bg-green-600 hidden check-indicator"></div>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-800">Undecided</p>
+                                <p class="text-sm text-gray-500">Sijaamua bado</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="option-card rounded-lg p-4" data-value="other-candidate" onclick="selectOption(this, 'support-level')">
+                        <div class="flex items-center">
+                            <div class="w-5 h-5 rounded-full border-2 border-gray-300 mr-3 flex items-center justify-center">
+                                <div class="w-3 h-3 rounded-full bg-green-600 hidden check-indicator"></div>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-800">Supporting another candidate</p>
+                                <p class="text-sm text-gray-500">Ninaunga mkono mgombea mwingine</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: What would convince you -->
+            <div class="survey-section fade-in mb-8" data-section="5">
+                <div class="flex items-center mb-4">
+                    <div class="bg-green-100 text-green-700 rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3">5</div>
+                    <h2 class="text-xl font-bold text-gray-800">What Would Win Your Vote?</h2>
+                </div>
+                <p class="text-gray-600 mb-4 swahili-text">Nini kingekushawishi kumpigia kura Mohamed?</p>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">What specific promises would convince you?</label>
+                        <textarea class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none resize-none" rows="3" placeholder="e.g., Youth employment programs, better roads in Dangote..." id="convince-text" oninput="updateProgress()"></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">How do you prefer to receive campaign updates?</label>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                            <div class="option-card rounded-lg p-3 text-center" data-value="whatsapp" onclick="toggleMultiSelect(this)">
+                                <p class="font-semibold text-gray-800 text-sm">WhatsApp</p>
+                            </div>
+                            <div class="option-card rounded-lg p-3 text-center" data-value="sms" onclick="toggleMultiSelect(this)">
+                                <p class="font-semibold text-gray-800 text-sm">SMS</p>
+                            </div>
+                            <div class="option-card rounded-lg p-3 text-center" data-value="door-door" onclick="toggleMultiSelect(this)">
+                                <p class="font-semibold text-gray-800 text-sm">Door-to-door</p>
+                            </div>
+                            <div class="option-card rounded-lg p-3 text-center" data-value="social-media" onclick="toggleMultiSelect(this)">
+                                <p class="font-semibold text-gray-800 text-sm">Social Media</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 6: Contact & Volunteer -->
+            <div class="survey-section fade-in mb-8" data-section="6">
+                <div class="flex items-center mb-4">
+                    <div class="bg-green-100 text-green-700 rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3">6</div>
+                    <h2 class="text-xl font-bold text-gray-800">Stay Connected</h2>
+                </div>
+                <p class="text-gray-600 mb-4 swahili-text">Baki na mawasiliano nasi</p>
+                
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Phone Number / Simu</label>
+                            <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none" placeholder="0712 345 678" id="phone" oninput="updateProgress()">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Email (Optional)</label>
+                            <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none" placeholder="your@email.com" id="email" oninput="updateProgress()">
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                        <label class="flex items-start cursor-pointer">
+                            <input type="checkbox" class="checkbox-custom mt-1 mr-3 w-5 h-5 text-green-600 border-gray-300 rounded focus:ring-green-500" id="volunteer" onchange="updateProgress()">
+                            <div>
+                                <p class="font-semibold text-gray-800">I want to volunteer for the campaign</p>
+                                <p class="text-sm text-gray-600">Nataka kuwa mfanyakazi wa kampeni - Tujenge South C pamoja!</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                        <label class="flex items-start cursor-pointer">
+                            <input type="checkbox" class="checkbox-custom mt-1 mr-3 w-5 h-5 text-green-600 border-gray-300 rounded focus:ring-green-500" id="consent" onchange="updateProgress()" required>
+                            <div>
+                                <p class="font-semibold text-gray-800">I consent to being contacted</p>
+                                <p class="text-sm text-gray-600">Nakubali kuwasiliana na kampeni ya Mohamed Abdullahi 2027</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center pt-4">
+                <button type="button" onclick="submitSurvey()" class="btn-primary text-white font-bold py-4 px-12 rounded-lg text-lg shadow-lg w-full md:w-auto">
+                    SUBMIT SURVEY | WASILISHA MAJIBU
+                </button>
+                <p class="text-sm text-gray-500 mt-3">Your responses are confidential and will help shape our 2027 manifesto</p>
+            </div>
+        </form>
+
+        <!-- Success Modal -->
+        <div id="success-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+            <div class="bg-white rounded-2xl p-8 max-w-md w-full text-center card-shadow">
+                <div class="bg-green-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-12 h-12 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Asante Sana!</h2>
+                <p class="text-gray-600 mb-4">Thank you for participating in Mohamed Abdullahi's 2027 campaign survey.</p>
+                <p class="text-sm text-gray-500 mb-6">Your voice matters. Together we will build a better South C!</p>
+                <p class="text-green-700 font-semibold mb-6">Kura Yako, Sauti Yako! 🗳️</p>
+                <button onclick="closeModal()" class="btn-primary text-white font-bold py-3 px-8 rounded-lg w-full">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let surveyData = {
+            'registration-status': null,
+            'gender': null,
+            'support-level': null,
+            'priority-issues': [],
+            'communication-preferences': []
+        };
+
+        function selectOption(element, fieldName) {
+            // Remove selected class from siblings
+            const parent = element.parentElement;
+            const siblings = parent.querySelectorAll('.option-card');
+            siblings.forEach(sib => {
+                sib.classList.remove('selected');
+                const indicator = sib.querySelector('.check-indicator');
+                if (indicator) indicator.classList.add('hidden');
+            });
+
+            // Add selected class to clicked element
+            element.classList.add('selected');
+            const indicator = element.querySelector('.check-indicator');
+            if (indicator) indicator.classList.remove('hidden');
+
+            // Update data
+            surveyData[fieldName] = element.getAttribute('data-value');
+            updateProgress();
+        }
+
+        function toggleMultiSelect(element) {
+            element.classList.toggle('selected');
+            const checkIcon = element.querySelector('.check-icon');
+            const checkbox = element.querySelector('.check-indicator');
+            
+            if (element.classList.contains('selected')) {
+                if (checkIcon) checkIcon.classList.remove('hidden');
+                if (checkbox) checkbox.classList.remove('hidden');
+            } else {
+                if (checkIcon) checkIcon.classList.add('hidden');
+                if (checkbox) checkbox.classList.add('hidden');
+            }
+
+            // Update data based on which section
+            const value = element.getAttribute('data-value');
+            if (['youth-employment', 'infrastructure', 'security', 'healthcare', 'education', 'waste-management'].includes(value)) {
+                if (element.classList.contains('selected')) {
+                    if (surveyData['priority-issues'].length < 3) {
+                        surveyData['priority-issues'].push(value);
+                    } else {
+                        element.classList.remove('selected');
+                        if (checkIcon) checkIcon.classList.add('hidden');
+                        if (checkbox) checkbox.classList.add('hidden');
+                        alert('You can select a maximum of 3 issues');
+                    }
+                } else {
+                    surveyData['priority-issues'] = surveyData['priority-issues'].filter(item => item !== value);
+                }
+            } else if (['whatsapp', 'sms', 'door-door', 'social-media'].includes(value)) {
+                if (element.classList.contains('selected')) {
+                    surveyData['communication-preferences'].push(value);
+                } else {
+                    surveyData['communication-preferences'] = surveyData['communication-preferences'].filter(item => item !== value);
+                }
+            }
+            updateProgress();
+        }
+
+        function updateProgress() {
+            let completed = 0;
+            let total = 6;
+
+            if (surveyData['registration-status']) completed++;
+            if (document.getElementById('age-group').value && surveyData['gender']) completed++;
+            if (surveyData['priority-issues'].length > 0) completed++;
+            if (surveyData['support-level']) completed++;
+            if (document.getElementById('convince-text').value.trim()) completed++;
+            if (document.getElementById('phone').value.trim() && document.getElementById('consent').checked) completed++;
+
+            const percentage = Math.round((completed / total) * 100);
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            document.getElementById('progress-text').textContent = percentage + '%';
+        }
+
+        function submitSurvey() {
+            // Validation
+            if (!surveyData['registration-status']) {
+                alert('Please select your voter registration status');
+                return;
+            }
+            if (!document.getElementById('age-group').value || !surveyData['gender']) {
+                alert('Please complete your demographic information');
+                return;
+            }
+            if (surveyData['priority-issues'].length === 0) {
+                alert('Please select at least one priority issue');
+                return;
+            }
+            if (!surveyData['support-level']) {
+                alert('Please select your support level');
+                return;
+            }
+            if (!document.getElementById('phone').value.trim()) {
+                alert('Please provide your phone number');
+                return;
+            }
+            if (!document.getElementById('consent').checked) {
+                alert('Please consent to being contacted');
+                return;
+            }
+
+            // Collect all data
+            const fullData = {
+                ...surveyData,
+                ageGroup: document.getElementById('age-group').value,
+                area: document.getElementById('area').value,
+                convinceText: document.getElementById('convince-text').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                volunteer: document.getElementById('volunteer').checked,
+                timestamp: new Date().toISOString()
+            };
+
+            console.log('Survey Data:', fullData);
+            
+            // Show success modal
+            document.getElementById('success-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+            // Reset form
+            document.getElementById('campaign-survey').reset();
+            // Reset selected states
+            document.querySelectorAll('.option-card').forEach(card => {
+                card.classList.remove('selected');
+                const indicator = card.querySelector('.check-indicator');
+                const icon = card.querySelector('.check-icon');
+                if (indicator) indicator.classList.add('hidden');
+                if (icon) icon.classList.add('hidden');
+            });
+            // Reset progress
+            document.getElementById('progress-bar').style.width = '0%';
+            document.getElementById('progress-text').textContent = '0%';
+            // Reset data
+            surveyData = {
+                'registration-status': null,
+                'gender': null,
+                'support-level': null,
+                'priority-issues': [],
+                'communication-preferences': []
+            };
+        }
+
+        // Initialize
+        updateProgress();
+    </script>
+</body>
+</html>
+
